@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المنشورات العلمية للباحث رابحي رضوان</title>
+<meta name="claude:search" content="صفحة أكاديمية شخصية لباحث في تاريخ المغرب الوسيط، تعرض منشوراته العلمية من مقالات ومراجعات كتب وترجمات في بطاقات بأغلفة هندسية مستوحاة من الزليج. يتصفح الزائر المنشورات ويبحث فيها ويصفّيها حسب محاور البحث، ويفتح صفحة كل منشور ليقرأ ملخصه ومكان نشره وينسخ الإحالة ويقرأ نصه الكامل داخل الصفحة أو يحمّله بصيغة PDF عند توفره. تشبه ملفًا أكاديميًا أو قائمة منشورات باحث جامعي (academic portfolio, publications list).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap">
+<style id="css">
+/* VOICE academic: sober, factual, journal-like
+   IDEA a university journal: deep blue masthead, numbered-looking covers, citation under every paper
+   PICTURE each publication gets a generated geometric cover with its initial letter; the newest fills the blue masthead
+   COLOUR white paper, black ink, deep university blue band, teal as second ink
+   TYPE Amiri for titles and reading, IBM Plex Sans Arabic for the interface
+   LAYOUT blue band: nav, wide cover, title beside abstract; card grid; dark band for the researcher; phone stacks everything */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131211);--ink:light-dark(#171615,#eeece7);--mute:light-dark(#5d5852,#aba59d);--line:light-dark(#e8e4de,#2e2b28);--edge:light-dark(#b9b3aa,#4d4843);--panel:light-dark(#f6f5f2,#1c1b19);--red:light-dark(#b3261e,#ff8a80);--blue:light-dark(#1b4e9e,#9dbcff);--teal:light-dark(#0d6470,#7fd0d9);--band:light-dark(#163a66,#0f2540);--deep:light-dark(#181716,#0a0909);--ui:"IBM Plex Sans Arabic",Tahoma,system-ui,sans-serif;--bk:"Amiri","Noto Naskh Arabic","Times New Roman",serif;--dc:"Amiri","Noto Naskh Arabic",serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--ui);overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{margin:0;font-family:var(--bk);font-weight:700;text-wrap:balance}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+button{font:500 15px/1.2 var(--ui);min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--edge);background:transparent;color:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+button:hover{border-color:currentColor}
+button:disabled{opacity:.55;cursor:progress}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.soft{color:var(--mute);font-size:14px;margin:0}
+.top{background:var(--band);color:#fff;padding-top:18px}
+.top :focus-visible{outline-color:#fff}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}
+.brand{text-decoration:none;margin-inline-end:auto;display:block}
+.brand b{display:block;font:700 clamp(28px,3vw,34px)/1.25 var(--dc)}
+.brand small{display:block;font-size:14px;opacity:.85}
+.links{display:flex;flex-wrap:wrap;gap:0 22px;font-size:15px}
+.links a{text-decoration:none;padding:10px 0}
+.links a:hover{text-decoration:underline;text-underline-offset:7px}
+.own{display:none;flex-wrap:wrap;gap:8px}
+.is-owner .own{display:flex}
+.top button{border-color:rgba(255,255,255,.55)}
+.top .solid{background:#fff;color:var(--band);border-color:#fff}
+.feat{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:22px clamp(20px,3vw,48px);margin-top:clamp(20px,3vw,36px);text-decoration:none;align-items:start}
+.feat .cover{grid-column:1/-1;height:clamp(190px,28vw,370px);--c:#fff;--f:var(--band);border:1px solid rgba(255,255,255,.28);border-radius:6px}
+.feat .cv-ln{opacity:.3}
+.feat h1{grid-column:1/span 7;font-size:clamp(32px,4.4vw,52px);line-height:1.25}
+.feat h1.long{font-size:clamp(26px,3vw,38px);line-height:1.35}
+.feat .side{grid-column:8/-1;display:flex;flex-direction:column;gap:10px}
+.feat .side p{margin:0;font-size:17px;opacity:.92}
+.feat .cat{color:#fff;opacity:.85}
+.feat .meta{color:rgba(255,255,255,.8);justify-content:flex-start;gap:6px 22px}
+.more{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;background:#fff;color:var(--band);font-weight:600;margin-top:6px}
+.feat:hover .more{text-decoration:underline}
+.feat-empty h1{font-size:clamp(30px,4vw,46px);padding-block:clamp(40px,8vw,110px) 10px;max-width:18ch}
+.cover{display:block;position:relative;overflow:hidden;--f:color-mix(in srgb,var(--c) 9%,var(--bg));background:var(--f)}
+.cover svg{display:block;width:100%;height:100%;transition:transform .6s ease}
+.cv-ln{fill:none;stroke:var(--c);stroke-width:1.3;opacity:.42}
+.cv-big{fill:none;stroke:var(--c);stroke-width:2.4;opacity:.75}
+.cv-ring{fill:var(--f);stroke:var(--c);stroke-width:2.6}
+.cv-ring2{fill:none;stroke:var(--c);stroke-width:1.1;opacity:.7}
+.cv-l{fill:var(--c);font-family:var(--dc);font-weight:700}
+.note{display:none;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:36px}
+.note.show{display:flex}
+.note p{margin:0;max-width:70ch}
+.note div{display:flex;flex-wrap:wrap;gap:8px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;margin-bottom:32px}
+.bar h2{font-size:clamp(28px,3vw,36px)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 14px;font-size:14px;border-color:var(--line)}
+.chip span{opacity:.6}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input,textarea{font:16px/1.6 var(--ui);color:var(--ink);background:var(--bg);border:1px solid var(--edge);border-radius:8px;padding:10px 14px;width:100%}
+textarea{resize:vertical}
+.search{border-radius:999px;min-height:44px;width:min(100%,260px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:44px 28px}
+.card{display:flex;flex-direction:column;gap:10px;text-decoration:none}
+.card .cover{aspect-ratio:16/10;border-radius:6px}
+.card:hover svg{transform:scale(1.045)}
+.cat{font-weight:600;font-size:14px;color:var(--c,var(--blue))}
+.venue{font-size:14px;color:var(--mute)}
+.feat .venue{color:rgba(255,255,255,.82)}
+.abs{margin:0 0 1.6em;padding:16px 20px;border-inline-start:3px solid var(--c,var(--blue));background:var(--panel);border-radius:8px}
+.prose .abs h2{font:600 15px/1.4 var(--ui);margin:0 0 6px;color:var(--mute)}
+.prose .abs p{margin:0}
+.card h3{font-size:25px;line-height:1.35}
+.card:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}
+.card p{margin:0;color:var(--mute);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;font-size:14px;color:var(--mute)}
+.meta span{white-space:nowrap}
+#sample-line{margin-top:32px}
+.about{background:var(--deep);color:#f2f0eb}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px clamp(28px,6vw,96px);align-items:start}
+.about h2{font-size:clamp(28px,3vw,36px);margin-bottom:6px}
+.aff{margin:0 0 16px;font-size:15px;opacity:.8}
+.bio{font:400 20px/1.95 var(--bk);margin:0;white-space:pre-line;max-width:62ch}
+.ints{margin-top:26px}.ints h3{font:600 15px/1.4 var(--ui);opacity:.8;margin:0 0 10px}.ints ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}.ints li{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 14px;font-size:15px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-block:1px solid rgba(255,255,255,.2);padding-block:18px}
+.figs b{display:block;font:700 clamp(34px,4vw,46px)/1.15 var(--bk)}
+.figs span{font-size:14px;opacity:.8}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:22px 0 0}
+.mail span{opacity:.8;font-size:14px}
+.mail a{font-size:17px;overflow-wrap:anywhere}
+.about button{border-color:rgba(255,255,255,.4);min-height:40px}
+.soc{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:8px 20px}
+.soc a{display:inline-block;padding:8px 0;text-underline-offset:6px}
+.about .soft{color:rgba(255,255,255,.7);margin-top:20px}
+.reader{display:none}
+.reading #feat,.reading .home{display:none}
+.reading .reader{display:block}
+.reader .wrap{max-width:780px}
+.reader .cat{display:block}
+.reading .top{padding-bottom:20px}
+.back{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--mute);font-size:15px;margin-bottom:14px}
+.back:hover{color:var(--ink)}
+.reader h1{font-size:clamp(34px,5vw,52px);line-height:1.25;margin:8px 0 14px}
+.reader .meta{justify-content:flex-start;gap:6px 24px}
+.reader .cover{aspect-ratio:21/9;border-radius:6px;margin:30px 0 34px}
+.prose{font:400 20px/1.95 var(--bk)}
+.prose p{margin:0 0 1.15em}
+.prose h2{font-size:27px;line-height:1.4;margin:1.5em 0 .5em}
+.prose blockquote{margin:1.5em 0;padding:6px 22px;border-inline-start:3px solid var(--blue);font-size:23px;line-height:1.8}
+.prose ul{padding-inline-start:1.2em;margin:0 0 1.15em}
+.prose li{margin-bottom:.35em}
+.prose a{color:var(--blue)}
+.pdfv{margin:40px 0 0}
+.pdfh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.pdfh h2{font:700 24px/1.4 var(--bk)}
+.pgs .pg{position:relative;width:100%;background:#fff;border:1px solid var(--line);border-radius:4px;margin:0 0 16px;box-shadow:0 1px 4px rgba(0,0,0,.08);overflow:hidden}
+.pgs .pg img{display:block;width:100%;height:100%}
+.pgs .pg::before{content:attr(data-n);position:absolute;inset:auto 0 8px;text-align:center;font-size:13px;color:#8a847c}
+.pgs .pg:has(img)::before{display:none}
+.dlrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 0}
+a.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--edge);text-decoration:none;font-weight:500}
+a.btn:hover{border-color:currentColor}
+label.chk{display:flex;align-items:center;gap:10px;margin-top:20px}
+label.chk input{width:20px;height:20px;padding:0;flex:none}
+.ext{display:inline-flex;align-items:center;min-height:44px;color:var(--blue);font-weight:500;margin-top:6px}
+.cite{margin-top:44px;padding:18px 20px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.cite h2{font:600 15px/1.4 var(--ui)}
+.cite p{margin:8px 0 12px;font-size:15px;overflow-wrap:anywhere}
+.pn{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
+.pn a{display:flex;flex-direction:column;gap:4px;text-decoration:none;padding:16px 18px;border:1px solid var(--line);border-radius:10px}
+.pn a:hover{border-color:var(--edge)}
+.pn b{font:700 21px/1.4 var(--bk)}
+.foot{padding-block:26px;font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+.sheet{position:fixed;inset:0;z-index:20;display:none;justify-content:center;align-items:flex-start;padding:max(16px,4vh) 12px;background:rgba(12,10,9,.55);overflow-y:auto}
+.sheet.open{display:flex}
+.panel{width:min(100%,840px);background:var(--bg);color:var(--ink);border-radius:14px;padding:clamp(18px,3vw,34px);box-shadow:0 18px 48px rgba(0,0,0,.28)}
+.panel.sm{width:min(100%,460px)}
+.panel.sm h2{font-size:26px}
+.panel.sm p{margin-top:8px}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.ph h2{font-size:30px}
+label{display:block;font-weight:500;font-size:14px;margin:18px 0 6px}
+.lr{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+#f-body{font:19px/1.9 var(--bk);min-height:26vh}
+#f-prev{border:1px solid var(--line);border-radius:8px;padding:18px 20px;min-height:26vh}
+.hint{margin-top:10px}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px}
+.msg{color:var(--red);font-size:14px}
+.toast{position:fixed;z-index:30;bottom:18px;left:16px;right:16px;margin-inline:auto;width:fit-content;max-width:min(520px,calc(100% - 32px));background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:10px;font-size:15px;display:none}
+.toast.show{display:block}
+@media(max-width:760px){.feat h1,.feat .side{grid-column:1/-1}.about .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.row2{grid-template-columns:minmax(0,1fr)}.tools,.search{width:100%}.prose{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.cover svg{transition:none}.card:hover svg{transform:none}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<template id="shell">
+<header class="top band" id="top"><div class="wrap">
+<nav class="nav" aria-label="القائمة الرئيسية">
+<a class="brand" href="#"><b id="s-name"></b><small id="s-tag"></small></a>
+<div class="links"><a href="#articles">المنشورات</a><a href="#about">عن الباحث</a></div>
+<div class="own"><button class="solid" type="button" id="b-new">منشور جديد</button><button type="button" id="b-set">إعدادات الموقع</button></div>
+</nav>
+<div id="feat"></div>
+</div></header>
+<main>
+<section class="band home" id="articles"><div class="wrap">
+<div class="note" id="note"><p>أزرار التحرير تظهر لك وحدك. الاسم والسيرة والمنشورات الحالية نماذج: عدّل بياناتك من «إعدادات الموقع»، وأضف منشوراتك، ثم احذف النماذج.</p><div><button type="button" id="b-set2">إعدادات الموقع</button><button type="button" id="b-clear">حذف المنشورات النموذجية</button></div></div>
+<div class="bar" id="bar"><h2>المنشورات</h2><div class="tools"><div class="chips" id="chips"></div><input class="search" id="q" type="search" placeholder="ابحث في المنشورات" aria-label="ابحث في المنشورات"></div></div>
+<div class="grid" id="grid"></div>
+<p class="soft" id="sample-line"></p>
+</div></section>
+<section class="band home about" id="about"><div class="wrap">
+<div><h2 id="a-title">عن الباحث</h2><p class="aff" id="aff"></p><p class="bio" id="bio"></p><div class="ints" id="ints"></div></div>
+<div><div class="figs" id="figs"></div><div id="contact"></div></div>
+</div></section>
+<article class="band reader" id="reader"><div class="wrap" id="r"></div></article>
+</main>
+<footer class="band foot"><div class="wrap" id="foot"></div></footer>
+<div class="sheet" id="ed" role="dialog" aria-modal="true" aria-labelledby="ed-h"><div class="panel">
+<div class="ph"><h2 id="ed-h">منشور جديد</h2><button type="button" data-close>إغلاق</button></div>
+<form id="ed-f" novalidate>
+<label for="f-title">العنوان</label><input id="f-title" type="text" maxlength="160" autocomplete="off">
+<div class="row2"><div><label for="f-cat">محور البحث</label><input id="f-cat" type="text" list="f-cats" maxlength="40" placeholder="مثلًا: تاريخ الموت" autocomplete="off"><datalist id="f-cats"></datalist></div><div><label for="f-kind">نوع المنشور</label><input id="f-kind" type="text" list="f-kinds" maxlength="40" placeholder="مقال، مراجعة كتاب، ترجمة…" autocomplete="off"><datalist id="f-kinds"><option value="مقال"><option value="مراجعة كتاب"><option value="ترجمة"><option value="فصل في كتاب"><option value="ورقة مؤتمر"><option value="كتاب"></datalist></div></div>
+<div class="row2"><div><label for="f-date">سنة النشر أو شهره (اختياري)</label><input id="f-date" type="text" dir="ltr" inputmode="numeric" maxlength="10" placeholder="2016-09" autocomplete="off"></div><div><label for="f-venue">مكان النشر (اختياري)</label><input id="f-venue" type="text" maxlength="200" placeholder="اسم المجلة، العدد، السنة، الصفحات" autocomplete="off"></div></div>
+<label for="f-link">رابط الدراسة أو DOI أو ملف PDF (اختياري)</label><input id="f-link" type="url" dir="ltr" maxlength="300" placeholder="https://doi.org/...">
+<label for="f-file">ملف المنشور بصيغة PDF (اختياري، يتيح للزوار تحميله)</label><input id="f-file" type="file" accept="application/pdf,.pdf"><p class="soft hint" id="f-filecur"></p>
+<label class="chk"><input id="f-pin" type="checkbox"> تثبيت هذا المنشور في واجهة الصفحة</label>
+<label for="f-ex">الملخص (يظهر في البطاقة وفي صفحة المنشور)</label><textarea id="f-ex" rows="3" maxlength="600"></textarea>
+<div class="lr"><label for="f-body">نص إضافي (اختياري): تقديم، أو محتويات، أو النص الكامل</label><span class="soft" id="f-count"></span></div>
+<textarea id="f-body"></textarea><div class="prose" id="f-prev" hidden></div>
+<p class="soft hint">سطر فارغ يبدأ فقرة جديدة. اكتب ## في أول السطر لعنوان فرعي، و&gt; لاقتباس، و- لعنصر قائمة، و**نص** للخط العريض، و[نص](https://...) لرابط.</p>
+<div class="acts"><button class="solid pub" type="submit">نشر</button><button type="button" id="f-prevb">معاينة</button><button type="button" data-close>إلغاء</button><span class="msg" id="f-msg" role="alert"></span></div>
+</form></div></div>
+<div class="sheet" id="st" role="dialog" aria-modal="true" aria-labelledby="st-h"><div class="panel">
+<div class="ph"><h2 id="st-h">إعدادات الموقع</h2><button type="button" data-close>إغلاق</button></div>
+<form id="st-f" novalidate>
+<div class="row2"><div><label for="s-name-i">اسم الموقع</label><input id="s-name-i" type="text" maxlength="60"></div><div><label for="s-author-i">الاسم الكامل</label><input id="s-author-i" type="text" maxlength="80"></div></div>
+<label for="s-aff-i">الصفة العلمية والانتماء</label><input id="s-aff-i" type="text" maxlength="200" placeholder="مثلًا: أستاذ باحث، كلية الآداب والعلوم الإنسانية">
+<label for="s-tag-i">وصف قصير تحت الاسم</label><input id="s-tag-i" type="text" maxlength="120">
+<label for="s-bio-i">السيرة العلمية المختصرة</label><textarea id="s-bio-i" rows="5" maxlength="1500"></textarea>
+<label for="s-int-i">اهتمامات البحث، اهتمام في كل سطر</label><textarea id="s-int-i" rows="4" maxlength="800"></textarea>
+<label for="s-email-i">بريد التواصل</label><input id="s-email-i" type="email" dir="ltr" maxlength="120">
+<label for="s-links-i">روابطك، رابط في كل سطر بهذا الشكل: الاسم | الرابط</label><textarea id="s-links-i" rows="3" dir="auto" placeholder="Google Scholar | https://scholar.google.com/..."></textarea>
+<div class="acts"><button class="solid pub" type="submit">احفظ وانشر</button><button type="button" data-close>إلغاء</button><span class="msg" id="s-msg" role="alert"></span></div>
+</form></div></div>
+<div class="sheet" id="ask" role="alertdialog" aria-modal="true" aria-labelledby="ask-h"><div class="panel sm">
+<h2 id="ask-h"></h2><p class="soft" id="ask-p"></p>
+<div class="acts"><button class="solid pub" type="button" id="ask-ok"></button><button type="button" data-close>إلغاء</button></div>
+</div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</template>
+<script id="data" type="application/json">{"site": {"name": "رابحي رضوان", "tagline": "باحث في تاريخ المغرب الوسيط · ديداكتيك التاريخ", "author": "رابحي رضوان", "affiliation": "أستاذ دكتور في التاريخ · الأكاديمية الجهوية للتربية والتكوين بجهة الشرق، وزارة التربية الوطنية", "bio": "مؤرخ مغربي يشتغل على تاريخ العقليات في المغرب الأقصى خلال العصر الوسيط، وفي مقدمته تاريخ الموت: تمثلاته، وطقوسه الجنائزية، وتصورات المصير بعده عند مسلمي المغرب ويهوده. ويهتم أيضًا بديداكتيك التاريخ وبإدماج الرقمنة والذكاء الاصطناعي في تدريسه.\n\nتكوّن في تاريخ العقليات بكلية الآداب والعلوم الإنسانية بجامعة ابن طفيل في القنيطرة، وأنجز فيها بحث الماستر حول «عودة الموتى والقضايا الدينية والسياسية بالمغرب الأقصى خلال العصر الوسيط».", "email": "rabhiradouanoujda@gmail.com", "links": [{"label": "ORCID: 0000-0002-2657-696X", "url": "https://orcid.org/0000-0002-2657-696X"}], "interests": ["تاريخ الموت والطقوس الجنائزية", "تاريخ العقليات في المغرب الوسيط", "المهدوية والحركات الدينية", "الأقليات الدينية", "أدب الرحلة", "ديداكتيك التاريخ"]}, "posts": [{"id": "p-raqmana", "title": "إدماج الرقمنة والذكاء الاصطناعي في تدريس التاريخ بالتعليم الثانوي في المغرب: رهانات التحديث وتحديات البعد الإنساني – دراسة ميدانية بجهة الشرق", "cat": "ديداكتيك التاريخ", "kind": "مقال", "date": "2026-12", "venue": "مجلة كلية التربية الأساسية للعلوم التربوية والإنسانية، جامعة بابل (العراق)، المجلد 18، العدد 77، ديسمبر 2026، ص 4–23", "link": "", "pin": true, "ex": "دراسة ميدانية شملت 100 أستاذ وأستاذة لمادة التاريخ في التعليم الثانوي بجهة الشرق، تشخّص واقع توظيف الوسائط الرقمية والذكاء الاصطناعي في درس التاريخ، وأثره في جودة التعلمات وفي البعد الإنساني للعلاقة التربوية. وتخلص إلى أن الإدماج ما يزال جزئيًا بسبب ضعف البنية التحتية والفجوة الرقمية ومحدودية التكوين المستمر، وتنبّه إلى خطر «الهلوسة الرقمية» على الأمانة العلمية ونقد المصادر، مؤكدة مركزية دور المدرس.", "body": ""}, {"id": "p-nisa", "title": "الحضور النسوي في كتب التاريخ المدرسية بالمغرب: دراسة ميدانية وتحليل محتوى عينة من الكتب بالتعليم الثانوي بجهة الشرق", "cat": "ديداكتيك التاريخ", "kind": "مقال", "date": "2026", "venue": "مسالك التربية والتكوين، المجلد 9، العدد 2، 2026، ص 64–81", "link": "", "ex": "تقيس الدراسة حضور المرأة في كتب التاريخ المدرسية بالتعليم الثانوي الإعدادي والتأهيلي، بالجمع بين استطلاع آراء مئة مدرس ومدرسة بجهة الشرق وتحليل محتوى أربعة كتب معتمدة. وتكشف أن النصوص التي ألّفتها نساء لا تتجاوز 5.02% من مجموع النصوص، وأن لجان تأليف الكتب الأربعة تخلو من النساء، وأن حضورهن في فهارس الأعلام يكاد ينعدم. وتقترح دعامات ديداكتيكية تُبرز النساء في التاريخ، وتكوين المدرسين في مقاربة النوع الاجتماعي، ومراجعة المناهج والكتب المدرسية.", "body": ""}, {"id": "p-ostour", "title": "مراجعة كتاب: تاريخ الأقليات في المغرب الأقصى، المسيحيون خلال العصر الوسيط أنموذجًا", "cat": "الأقليات الدينية", "kind": "مراجعة كتاب", "date": "2018-07", "venue": "أسطور للدراسات التاريخية، المجلد 4، العدد 8، يوليو 2018، ص 123–129", "link": "https://ostour.dohainstitute.org/ar/issue08/pages/art07.aspx", "ex": "قراءة في كتاب الحسن الغرايب «مسيحيو المغرب الأقصى في العصر الوسيط» (الرباط، 2015)، الذي يتناول جماعة ظلت على هامش الدراسات التاريخية المنشغلة بالأغلبية المسلمة، بسبب قلة المصادر والآثار المادية المتصلة بها.", "body": ""}, {"id": "p-amthal", "title": "تمثلات الموت في تاريخ المغرب من خلال أمثال شعبية وأقوال مأثورة", "cat": "تاريخ الموت", "kind": "مقال", "date": "2017", "venue": "مجلة الثقافة الشعبية (البحرين)، العدد 36، 2017", "link": "https://folkculturebh.org/ar/index.php?issue=67&page=article&id=686", "ex": "يجمع المقال أكثر من مئة مثل شعبي وقول مأثور بالدارجة المغربية، من النصوص التاريخية ومن الرواية الشفوية، ويحللها ليستجلي تصورات المغاربة، مسلمين ويهودًا، للموت والعالم الآخر، بعيدًا عن رؤية النخبة التي تعكسها المصادر الفقهية والأدبية.", "body": ""}, {"id": "p-mahdi", "title": "إطلالة على ظاهرة المهدوية في المغرب الأقصى الوسيط والحديث: مقارنة بين اليهود والمسلمين", "cat": "المهدوية والحركات الدينية", "kind": "مقال", "date": "2016-09", "venue": "دورية كان التاريخية، السنة 9، العدد 33، سبتمبر 2016، ص 90–98", "link": "https://doi.org/10.12816/0041503", "ex": "مقارنة بين دعوات المهدوية عند مسلمي المغرب الأقصى ويهوده في العصرين الوسيط والحديث، تبحث في جذور الفكرة، وفي توظيفها السياسي، وفي الأسباب التي أدت إلى فشل أغلب الحركات المهدوية.", "body": ""}, {"id": "p-afaq-mawt", "title": "آفاق كتابة تاريخ الموت بالمغرب الأقصى الوسيط", "cat": "تاريخ الموت", "kind": "مقال", "date": "2016-03", "venue": "أنثروبولوجيا: المجلة العربية للدراسات الأنثروبولوجية المعاصرة، العدد 3، مارس 2016، ص 51–70", "link": "https://search.mandumah.com/Record/1126080", "ex": "جرد للدراسات التي تناولت الموت في المغرب خلال العصر الوسيط، ومقارنتها بما كُتب في الفضاء الأوروبي، مع الوقوف عند أبرز القضايا التي يطرحها الموت وتصورات المصير بعده، وعند الإمكانات التي تتيحها المصادر المغربية الوسيطية لكتابة تاريخه.", "body": ""}, {"id": "p-yahud", "title": "تصورات الموت وطقوسه عند يهود المغرب", "cat": "تاريخ الموت", "kind": "مقال", "date": "", "venue": "مجلة آفاق", "link": "", "ex": "", "body": ""}, {"id": "p-falsafa", "title": "الموت والمصير بعيون فلسفية إسلامية وسيطية", "cat": "تاريخ الموت", "kind": "مقال", "date": "", "venue": "مجلة آفاق", "link": "", "ex": "", "body": ""}, {"id": "p-bida", "title": "إطلالة على طقوس الموت بالمغرب قبل الاستعمار في ضوء «بدع الجنائز»", "cat": "تاريخ الموت", "kind": "فصل في كتاب", "date": "2019", "venue": "ضمن: الأزمات والهشاشة بالمغرب: مقاربات متقاطعة، أعمال مهداة للأستاذ محمد استيتو، تنسيق مصطفى نشاط وآخرين، منشورات الجمعية المغربية للبحث التاريخي، 2019، ص 343–354", "link": "", "ex": "يعيد المقال تركيب صورة الموت وطقوسه عند مغاربة ما قبل الاستعمار، اعتمادًا على كتب البدع والنوازل المغربية، ومنها «تنبيه الإخوان» لإكبيل السوسي الذي يضم فصلًا بعنوان «بدع الجنائز»، و«المعيار المعرب» للونشريسي، و«الأجوبة الناصرية» لابن ناصر الدرعي. ويتناول الممارسات المصاحبة للموت والدفن وزيارة القبور، ومواقف الفقهاء منها.", "body": ""}, {"id": "p-bahth", "title": "البحث التاريخي في موضوع الموت بالمغرب الأقصى الوسيط: حصيلة وآفاق", "cat": "تاريخ الموت", "kind": "مقال", "date": "2017", "venue": "مجلة البحث التاريخي، الجمعية المغربية للبحث التاريخي، العدد المزدوج 13-14، 2016-2017، ص 139–152", "link": "", "ex": "يرصد المقال حصيلة البحث التاريخي في موضوع الموت بالمغرب الأقصى خلال العصر الوسيط، في ضوء تراكم الدراسات الأوروبية في تاريخ الموت وما أُنجز حول المغرب القديم والوسيط والأندلس. ثم يقف عند صعوبات البحث في الموضوع، ومنها طبيعته وندرة المصادر المباشرة، وعند الآفاق التي تفتحها المصادر المتوفرة، مثل كتب الموت والآخرة وكتب النوازل.", "body": ""}, {"id": "p-wakili", "title": "ابن عابد الوكيلي ورحلته: جوانب من سيرته وتاريخ شرق المغرب الأقصى", "cat": "أدب الرحلة", "kind": "مقال", "date": "", "venue": "دورية كان التاريخية", "link": "", "ex": "", "body": ""}]}</script>
+<script id="app">
+{
+const TITLE=document.title;
+const SRCH=(document.querySelector('meta[name="claude:search"]')||{}).content||'';
+const FONTS='https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap';
+const $=s=>document.querySelector(s);
+const SHELL=$('#shell'),CSS=$('#css').textContent,APP=$('#app').textContent;
+$('#root').append(SHELL.content.cloneNode(true));
+let state;
+try{state=JSON.parse($('#data').textContent)}catch(e){state=null}
+if(!state||!state.site)state={site:{name:TITLE,tagline:'',author:'',bio:'',email:'',links:[]},posts:[]};
+state.posts=state.posts||[];
+let cat='*',q='',art=null,owner=false,editing=null,ask=null,toastT=0,dl=null,assets=null,viewTok=0,viewIO=null,viewDoc=null;
+const INKS=['var(--blue)','var(--teal)','var(--ink)'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase();
+const hash=s=>{let h=2166136261;for(const ch of String(s)){h^=ch.codePointAt(0);h=Math.imul(h,16777619)}return h>>>0};
+const fmt=new Intl.DateTimeFormat('ar-u-nu-latn',{day:'numeric',month:'long',year:'numeric'});
+const fmtM=new Intl.DateTimeFormat('ar-u-nu-latn',{month:'long',year:'numeric'});
+const day=d=>{d=String(d||'').trim();if(!d)return '';if(/^\d{4}$/.test(d))return d;if(/^\d{4}-\d{2}$/.test(d)){const m=new Date(d+'-15T12:00:00');return isNaN(m)?d:fmtM.format(m)}const t=new Date(d+'T12:00:00');return isNaN(t)?'':fmt.format(t)};
+const longTxt=p=>words(p.body)>=150;
+const today=()=>{const t=new Date();return new Date(t-t.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const words=s=>(String(s||'').match(/\S+/g)||[]).length;
+const mins=s=>Math.max(1,Math.round(words(s)/180));
+const minTxt=n=>n===1?'دقيقة قراءة':n===2?'دقيقتا قراءة':n<=10?n+' دقائق قراءة':n+' دقيقة قراءة';
+const pubTxt=n=>{const m=n%100;return n===2?'منشوران':m>=3&&m<=10?'منشورات':m>=11?'منشورًا':'منشور'};
+const sorted=()=>[...state.posts].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||b.id.localeCompare(a.id));
+const featOf=()=>{const ps=sorted();return ps.find(p=>p.pin)||ps[0]};
+const isFile=u=>/^\/_blob\/[\w-]+$/.test(u||'')||/^https:\/\/\S+$/.test(u||'');
+const fname=p=>{let s=((state.site.author?state.site.author+' - ':'')+String(p.title).split(':')[0]).replace(/[\\/:*?"<>|«»]/g,'').trim();if(s.length>120)s=s.slice(0,120).replace(/\s\S*$/,'');return s+'.pdf'};
+const allCats=()=>[...new Set(state.posts.map(p=>p.cat).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ar'));
+const inkOf=c=>{const i=allCats().indexOf(c);return i<0?INKS[2]:INKS[i%3]};
+const initial=t=>{let w=String(t||'').trim().split(/\s+/)[0]||'';if(w.startsWith('ال')&&w.length>3)w=w.slice(2);const m=w.match(/[\u0621-\u064A\u0671-\u06D3A-Za-z]/);return m?m[0].replace(/[أإ]/,'ا'):'ن'};
+const exOf=p=>{if(p.ex)return p.ex;const b=String(p.body||'').split(/\n\s*\n/).find(x=>x.trim()&&!/^\s*(##|>|- )/.test(x))||'';const c=b.replace(/\*\*/g,'').replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/\s+/g,' ').trim();return c.length>170?c.slice(0,170).replace(/\s\S*$/,'')+'…':c};
+
+function cover(p,W,H){
+  let s=hash(p.id)%2147483646+1;
+  const r=()=>(s=s*16807%2147483647)/2147483647;
+  const n=[8,8,10,10,12,12][Math.floor(r()*6)],k={5:2,6:2,8:3,10:3,12:5}[n];
+  const R=34+r()*26,g=R*(2.1+r()*.6),rot=(r()*40).toFixed(1);
+  const star=rad=>{let d='';for(let i=0;i<n;i++){const a=2*Math.PI*i/n,b=2*Math.PI*((i+k)%n)/n;d+=`M${(rad*Math.cos(a)).toFixed(1)} ${(rad*Math.sin(a)).toFixed(1)}L${(rad*Math.cos(b)).toFixed(1)} ${(rad*Math.sin(b)).toFixed(1)}`}return d};
+  const id='s'+String(p.id).replace(/\W/g,'')+'_'+W;
+  let uses='',row=0;const dy=g*.866;
+  for(let y=-g;y<H+g;y+=dy,row++)for(let x=-g+(row%2?g/2:0);x<W+g;x+=g)uses+=`<use href="#${id}" x="${x.toFixed(1)}" y="${y.toFixed(1)}"/>`;
+  const cx=(W*(.5+(r()-.5)*.2)).toFixed(1),cy=H/2,mr=H*.34;
+  const bx=(W*(r()<.5?.18:.82)).toFixed(1),big=H*(.75+r()*.3);
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><path id="${id}" d="${star(R)}" transform="rotate(${rot})"/></defs><g class="cv-ln">${uses}</g><path class="cv-big" d="${star(big)}" transform="translate(${bx} ${cy}) rotate(${rot})"/><circle class="cv-ring" cx="${cx}" cy="${cy}" r="${mr.toFixed(1)}"/><circle class="cv-ring2" cx="${cx}" cy="${cy}" r="${(mr*.86).toFixed(1)}"/><text class="cv-l" x="${cx}" y="${cy}" font-size="${(mr*1.1).toFixed(1)}" text-anchor="middle" dominant-baseline="central">${esc(initial(p.title))}</text></svg>`;
+}
+
+const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g,(m,t,u)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`);
+const md=src=>String(src||'').replace(/\r/g,'').split(/\n\s*\n/).map(b=>{
+  b=b.trim();if(!b)return '';
+  if(b.startsWith('## '))return `<h2>${inl(b.slice(3))}</h2>`;
+  if(b.startsWith('>'))return `<blockquote>${inl(b.replace(/^>\s?/gm,'')).replace(/\n/g,'<br>')}</blockquote>`;
+  if(b.startsWith('- '))return `<ul>${b.split('\n').map(l=>`<li>${inl(l.replace(/^-\s?/,''))}</li>`).join('')}</ul>`;
+  return `<p>${inl(b).replace(/\n/g,'<br>')}</p>`;
+}).join('');
+
+const citeOf=p=>{const S=state.site,a=(S.author||S.name||TITLE)+(p.kind==='ترجمة'?' (ترجمة)':''),y=(p.date||'').slice(0,4),v=p.venue||'';return a+'، «'+p.title+'»'+(v?'، '+v:'')+(y&&!v.includes(y)?'، '+y:'')+'.'+(p.link?' '+p.link:'')};
+const metaH=p=>{const b=[p.kind,day(p.date),isFile(p.file)?'PDF':'',longTxt(p)?minTxt(mins(p.body)):''].filter(Boolean);return b.length?`<span class="meta">${b.map(x=>`<span>${esc(x)}</span>`).join('')}</span>`:''};
+const card=p=>`<a class="card" href="#${esc(p.id)}" style="--c:${inkOf(p.cat)}"><span class="cover">${cover(p,800,500)}</span><span class="cat">${esc(p.cat||'بلا تصنيف')}</span><h3>${esc(p.title)}</h3>${exOf(p)?`<p>${esc(exOf(p))}</p>`:''}${p.venue?`<span class="venue">${esc(p.venue)}</span>`:''}${metaH(p)}</a>`;
+
+function renderList(){
+  const ps=sorted(),fl=cat!=='*'||!!q;
+  let list=ps.filter(p=>(cat==='*'||p.cat===cat)&&(!q||norm([p.title,p.body,p.cat,p.kind,p.venue,p.ex].join(' ')).includes(q)));
+  if(!fl){const f=featOf();list=list.filter(p=>p!==f)}
+  $('#grid').innerHTML=list.map(card).join('')||(fl?'<p class="soft">لا توجد منشورات مطابقة.</p>':'');
+  $('#bar').hidden=ps.length<2;
+}
+
+function render(){
+  const S=state.site,ps=sorted(),cats=allCats();
+  document.body.classList.toggle('is-owner',owner);
+  $('#s-name').textContent=S.name||TITLE;
+  $('#s-tag').textContent=S.tagline||'';
+  const f=featOf();
+  $('#feat').innerHTML=f?`<a class="feat" href="#${esc(f.id)}"><span class="cover">${cover(f,1200,420)}</span><h1${String(f.title).length>80?' class="long"':''}>${esc(f.title)}</h1><span class="side"><span class="cat">${esc(f.cat||'أحدث منشور')}</span>${exOf(f)?`<p>${esc(exOf(f))}</p>`:''}${f.venue?`<span class="venue">${esc(f.venue)}</span>`:''}${metaH(f)}<span class="more">${isFile(f.file)?'الملخص وتحميل المقال':'تفاصيل المنشور'}</span></span></a>`
+    :`<div class="feat-empty"><h1>${owner?'لا توجد منشورات بعد. استعمل زر «منشور جديد» لإضافة أول منشور.':'لا توجد منشورات بعد.'}</h1></div>`;
+  if(cat!=='*'&&!cats.includes(cat))cat='*';
+  $('#chips').innerHTML=[['*','الكل',ps.length],...cats.map(c=>[c,c,ps.filter(p=>p.cat===c).length])].map(([v,l,n])=>`<button type="button" class="chip" data-cat="${esc(v)}" aria-pressed="${cat===v}">${esc(l)} <span>${n}</span></button>`).join('');
+  renderList();
+  const sp=ps.some(p=>p.sample);
+  $('#note').classList.toggle('show',owner&&(sp||!!S.sample));
+  $('#b-clear').hidden=!sp;
+  $('#sample-line').textContent=!owner&&(sp||S.sample)?'المحتوى المعروض حاليًا نماذج تجريبية.':'';
+  $('#articles').hidden=ps.length<2&&!$('#note').classList.contains('show');
+  $('#a-title').textContent=S.author||'عن الباحث';
+  $('#aff').textContent=S.affiliation||'';$('#aff').hidden=!S.affiliation;
+  $('#bio').textContent=S.bio||'';
+  const ints=(S.interests||[]).filter(Boolean);
+  $('#ints').innerHTML=ints.length?`<h3>اهتمامات البحث</h3><ul>${ints.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+  const ly=ps[0]?(ps[0].date||'').slice(0,4):'';
+  $('#figs').innerHTML=[[ps.length,pubTxt(ps.length)],[cats.length,'محاور المنشورات'],[ly||'—','سنة آخر نشر']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+  const links=(S.links||[]).filter(l=>/^https:\/\//.test(l.url||''));
+  $('#contact').innerHTML=((S.email?`<p class="mail"><span>للتواصل</span><a href="mailto:${esc(S.email)}">${esc(S.email)}</a><button type="button" id="b-copy">نسخ البريد</button></p>`:'')
+    +(links.length?`<ul class="soc">${links.map(l=>`<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`).join('')}</ul>`:''))
+    ||(owner?'<p class="soft">أضف بريدك وروابطك من «إعدادات الموقع».</p>':'');
+  $('#foot').textContent='© '+new Date().getFullYear()+' '+(S.name||TITLE)+(S.author&&S.author!==S.name?'، '+S.author:'');
+}
+
+const PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+let pdfLib=null;
+const loadPdfLib=()=>pdfLib||(pdfLib=new Promise((ok,no)=>{const s=document.createElement('script');s.src=PDFJS+'pdf.min.js';s.onload=()=>{const L=window.pdfjsLib;if(!L){pdfLib=null;return no(new Error('lib'))}L.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.js';ok(L)};s.onerror=()=>{pdfLib=null;no(new Error('load'))};document.head.append(s)}));
+function stopPdf(){viewTok++;if(viewIO){viewIO.disconnect();viewIO=null}if(viewDoc){try{viewDoc.destroy()}catch(e){}viewDoc=null}}
+async function showPdf(p){
+  stopPdf();const tok=viewTok,box=$('#pdfv');if(!box)return;
+  const st=box.querySelector('.pst'),pages=box.querySelector('.pgs');
+  try{
+    const L=await loadPdfLib();if(tok!==viewTok)return;
+    const doc=await L.getDocument({url:p.file,isEvalSupported:false}).promise;
+    if(tok!==viewTok){doc.destroy();return}viewDoc=doc;
+    const v1=(await doc.getPage(1)).getViewport({scale:1});
+    st.textContent=doc.numPages+' صفحة';
+    pages.innerHTML=Array.from({length:doc.numPages},(_,i)=>`<div class="pg" data-n="${i+1}" style="aspect-ratio:${v1.width.toFixed(1)}/${v1.height.toFixed(1)}"></div>`).join('');
+    const cv=document.createElement('canvas'),cx=cv.getContext('2d');let q=Promise.resolve();
+    const draw=el=>{q=q.then(async()=>{
+      if(tok!==viewTok||el.dataset.done)return;el.dataset.done='1';
+      const pg=await doc.getPage(+el.dataset.n),base=pg.getViewport({scale:1});
+      const sc=(el.clientWidth||pages.clientWidth||780)/base.width*Math.min(2,window.devicePixelRatio||1),vp=pg.getViewport({scale:sc});
+      cv.width=Math.ceil(vp.width);cv.height=Math.ceil(vp.height);cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);
+      await pg.render({canvasContext:cx,viewport:vp}).promise;
+      const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.88));if(!b||tok!==viewTok)return;
+      const im=new Image();im.alt='الصفحة '+el.dataset.n;im.src=URL.createObjectURL(b);el.append(im);
+    }).catch(()=>{})};
+    viewIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){viewIO.unobserve(e.target);draw(e.target)}}),{rootMargin:'800px 0px'});
+    pages.querySelectorAll('.pg').forEach(el=>viewIO.observe(el));
+  }catch(err){if(tok===viewTok)st.textContent='تعذّر عرض المقال هنا. استعمل زر «فتح الملف» أو «تحميل المقال».'}
+}
+function showReader(p){
+  const S=state.site,ps=sorted(),i=ps.findIndex(x=>x.id===p.id),newer=ps[i-1],older=ps[i+1],c=inkOf(p.cat);
+  $('#r').innerHTML=`<a class="back" href="#articles">→ العودة إلى المنشورات</a>
+<span class="cat" style="--c:${c}">${esc(p.cat||'')}</span><h1>${esc(p.title)}</h1>
+<span class="meta">${[S.author,p.kind,day(p.date),longTxt(p)?minTxt(mins(p.body)):''].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('')}</span>
+${p.venue?`<p class="venue">${esc(p.venue)}</p>`:''}
+${isFile(p.file)?`<div class="dlrow">${dl?`<button type="button" class="solid" data-dl="${esc(p.id)}">تحميل المقال (PDF)</button>`:''}<button type="button" data-read>قراءة المقال</button><a class="btn" href="${esc(p.file)}" target="_blank" rel="noopener">فتح الملف</a></div>`:''}
+${owner?`<div class="acts"><button type="button" data-edit="${esc(p.id)}">تعديل</button><button type="button" data-del="${esc(p.id)}">حذف</button></div>`:''}
+<div class="cover" style="--c:${c}">${cover(p,1050,450)}</div>
+<div class="prose">${p.ex?`<section class="abs" style="--c:${c}"><h2>ملخص</h2><p>${esc(p.ex)}</p></section>`:''}${md(p.body)}</div>
+${isFile(p.file)?`<section class="pdfv" id="pdfv" aria-label="نص المقال"><div class="pdfh"><h2>نص المقال</h2><span class="soft pst">جارٍ تحميل المقال…</span></div><div class="pgs"></div></section>`:''}
+${/^https:\/\//.test(p.link||'')?`<a class="ext" href="${esc(p.link)}" target="_blank" rel="noopener">رابط الدراسة ←</a>`:''}
+<section class="cite"><h2>للاستشهاد</h2><p>${esc(citeOf(p))}</p><button type="button" data-cite="${esc(p.id)}">نسخ الإحالة</button></section>
+${newer||older?`<nav class="pn" aria-label="منشورات أخرى">${older?`<a href="#${esc(older.id)}"><span class="soft">منشور أقدم</span><b>${esc(older.title)}</b></a>`:''}${newer?`<a href="#${esc(newer.id)}"><span class="soft">منشور أحدث</span><b>${esc(newer.title)}</b></a>`:''}</nav>`:''}`;
+  if(isFile(p.file))showPdf(p);else stopPdf();
+}
+
+function route(){
+  let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}
+  const p=state.posts.find(x=>x.id===h);
+  document.body.classList.toggle('reading',!!p);
+  if(!p)stopPdf();
+  if(p){showReader(p);window.scrollTo(0,0)}
+  else if(h){const el=document.getElementById(h);if(el)el.scrollIntoView()}
+}
+
+const toast=(t,keep)=>{const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toastT);if(!keep)toastT=setTimeout(()=>el.classList.remove('show'),3800)};
+const openSheet=sel=>{document.querySelectorAll('.sheet.open').forEach(x=>x.classList.remove('open'));$(sel).classList.add('open');document.body.style.overflow='hidden'};
+const closeAll=()=>{document.querySelectorAll('.sheet.open').forEach(x=>x.classList.remove('open'));document.body.style.overflow='';ask=null};
+const confirmAsk=(h,p,label,fn)=>{$('#ask-h').textContent=h;$('#ask-p').textContent=p;$('#ask-ok').textContent=label;openSheet('#ask');ask=fn;$('#ask-ok').focus()};
+
+const doc=st=>'<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>'+esc(TITLE)+'<\/title>\n'+(SRCH?'<meta name="claude:search" content="'+esc(SRCH)+'">\n':'')+'<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="stylesheet" href="'+FONTS+'">\n<style id="css">'+CSS+'<\/style>\n<\/head>\n<body>\n<div id="root"><\/div>\n<template id="shell">'+SHELL.innerHTML+'<\/template>\n<script id="data" type="application/json">'+JSON.stringify(st).replace(/</g,'\\u003c')+'<\/script>\n<script id="app">'+APP+'<\/script>\n<\/body>\n<\/html>\n';
+
+async function save(next,h){
+  if(!art){toast('النشر غير متاح في هذا العرض.');return false}
+  const prev=state;
+  document.querySelectorAll('.pub').forEach(b=>{b.disabled=true});
+  toast('جارٍ النشر…',true);
+  state=next;render();
+  if(h){if(location.hash===h)route();else location.hash=h}else route();
+  try{await art.publish(doc(next));closeAll();toast('تم النشر.');return true}
+  catch(e){
+    state=prev;render();route();
+    const c=String((e&&(e.code||e.name))||'')+' '+String((e&&e.message)||e);
+    toast(/conflict/.test(c)?'تغيّرت الصفحة من مكان آخر، فأُعيد تحميلها. أعد المحاولة.':/not_(granted|writer)/.test(c)?'لا تملك صلاحية النشر في هذا العرض.':'تعذّر النشر: '+((e&&e.message)||e));
+    return false;
+  }finally{document.querySelectorAll('.pub').forEach(b=>{b.disabled=false})}
+}
+
+const DK='draft-new';
+const formVal=()=>({title:$('#f-title').value.trim(),cat:$('#f-cat').value.trim(),venue:$('#f-venue').value.trim(),link:$('#f-link').value.trim(),date:$('#f-date').value.trim(),kind:$('#f-kind').value.trim(),pin:$('#f-pin').checked,ex:$('#f-ex').value.trim(),body:$('#f-body').value.replace(/\s+$/,'')});
+const saveDraft=()=>{if(editing)return;try{localStorage.setItem(DK,JSON.stringify(formVal()))}catch(e){}};
+const loadDraft=()=>{try{return JSON.parse(localStorage.getItem(DK)||'null')}catch(e){return null}};
+const clearDraft=()=>{try{localStorage.removeItem(DK)}catch(e){}};
+const count=()=>{const b=$('#f-body').value;$('#f-count').textContent=b.trim()?`عدد الكلمات ${words(b)}، ${minTxt(mins(b))}`:''};
+const prevOff=()=>{$('#f-prev').hidden=true;$('#f-body').hidden=false;$('#f-prevb').textContent='معاينة'};
+
+function openEd(p){
+  editing=p?p.id:null;
+  $('#ed-h').textContent=p?'تعديل المنشور':'منشور جديد';
+  const d=p||loadDraft()||{};
+  $('#f-title').value=d.title||'';$('#f-cat').value=d.cat||'';$('#f-venue').value=d.venue||'';$('#f-link').value=d.link||'';$('#f-date').value=d.date||'';$('#f-kind').value=d.kind||'';$('#f-pin').checked=!!d.pin;$('#f-file').value='';$('#f-filecur').textContent=p&&p.file?'في هذا المنشور ملف PDF مرفق. اختر ملفًا آخر إن أردت استبداله.':'';$('#f-ex').value=d.ex||'';$('#f-body').value=d.body||'';
+  $('#f-cats').innerHTML=allCats().map(c=>`<option value="${esc(c)}">`).join('');
+  $('#f-msg').textContent='';prevOff();count();openSheet('#ed');$('#f-title').focus();
+}
+function openSet(){
+  const S=state.site;
+  $('#s-name-i').value=S.name||'';$('#s-author-i').value=S.author||'';$('#s-aff-i').value=S.affiliation||'';$('#s-tag-i').value=S.tagline||'';$('#s-bio-i').value=S.bio||'';$('#s-int-i').value=(S.interests||[]).join('\n');$('#s-email-i').value=S.email||'';
+  $('#s-links-i').value=(S.links||[]).map(l=>l.label+' | '+l.url).join('\n');
+  $('#s-msg').textContent='';openSheet('#st');$('#s-name-i').focus();
+}
+
+$('#ed-f').addEventListener('input',()=>{count();saveDraft()});
+$('#ed-f').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const v=formVal();
+  if(!v.title){$('#f-msg').textContent='العنوان مطلوب.';return}
+  if(v.date&&!/^\d{4}(-\d{2}(-\d{2})?)?$/.test(v.date)){$('#f-msg').textContent='اكتب التاريخ هكذا: 2016 أو 2016-09 أو 2016-09-15';return}
+  if(v.link&&!/^https:\/\/\S+$/.test(v.link)){$('#f-msg').textContent='الرابط يجب أن يبدأ بـ https://';return}
+  const fl=$('#f-file').files[0];
+  if(fl){
+    if(!assets){$('#f-msg').textContent='رفع الملفات غير متاح في هذا العرض.';return}
+    if(!/\.pdf$/i.test(fl.name)&&fl.type!=='application/pdf'){$('#f-msg').textContent='اختر ملفًا بصيغة PDF.';return}
+    $('#f-msg').textContent='جارٍ رفع الملف…';
+    try{const a=await assets.upload(fl);v.file=a.url}catch(err){$('#f-msg').textContent='تعذّر رفع الملف: '+((err&&err.message)||err);return}
+    $('#f-msg').textContent='';
+  }
+  const posts=state.posts.slice();let id=editing;
+  if(id){const i=posts.findIndex(p=>p.id===id);const np={...posts[i],...v};delete np.sample;posts[i]=np}
+  else{id='p-'+Date.now().toString(36);posts.push({id,...v})}
+  if(v.pin)posts.forEach((x,i)=>{if(x.id!==id&&x.pin)posts[i]={...x,pin:false}});
+  const wasNew=!editing;
+  if(wasNew)clearDraft();
+  const ok=await save({...state,posts},'#'+id);
+  if(!ok&&wasNew)saveDraft();
+});
+$('#st-f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const m=$('#s-msg'),name=$('#s-name-i').value.trim();
+  if(!name){m.textContent='اكتب اسمًا للموقع.';return}
+  const links=[];
+  for(const l of $('#s-links-i').value.split('\n').map(x=>x.trim()).filter(Boolean)){
+    const i=l.indexOf('|'),label=i<0?'':l.slice(0,i).trim(),url=i<0?l:l.slice(i+1).trim();
+    if(!label||!/^https:\/\/\S+$/.test(url)){m.textContent='كل رابط يحتاج اسمًا، ثم |، ثم عنوانًا يبدأ بـ https://';return}
+    links.push({label,url});
+  }
+  const email=$('#s-email-i').value.trim();
+  if(email&&!/^\S+@\S+\.\S+$/.test(email)){m.textContent='تحقق من البريد الإلكتروني.';return}
+  save({...state,site:{name,tagline:$('#s-tag-i').value.trim(),author:$('#s-author-i').value.trim(),affiliation:$('#s-aff-i').value.trim(),bio:$('#s-bio-i').value.trim(),interests:$('#s-int-i').value.split('\n').map(x=>x.trim()).filter(Boolean),email,links}},null);
+});
+$('#q').addEventListener('input',e=>{q=norm(e.target.value.trim());renderList()});
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.cat!=null){cat=t.dataset.cat;render();return}
+  if(t.dataset.edit){const p=state.posts.find(x=>x.id===t.dataset.edit);if(p)openEd(p);return}
+  if(t.dataset.del){const p=state.posts.find(x=>x.id===t.dataset.del);if(p)confirmAsk('حذف «'+p.title+'»؟','سيُحذف المنشور من الموقع نهائيًا.','حذف المنشور',()=>save({...state,posts:state.posts.filter(x=>x.id!==p.id)},'#articles'));return}
+  if(t.dataset.cite){const p=state.posts.find(x=>x.id===t.dataset.cite);if(p){try{navigator.clipboard.writeText(citeOf(p)).then(()=>toast('نُسخت الإحالة.'),()=>toast('تعذّر النسخ، انسخها يدويًا.'))}catch(err){toast('تعذّر النسخ، انسخها يدويًا.')}}return}
+  if(t.dataset.dl){const p=state.posts.find(x=>x.id===t.dataset.dl);if(p&&isFile(p.file)&&dl){(async()=>{t.disabled=true;try{const r=await fetch(p.file);if(!r.ok)throw new Error(String(r.status));const b=await r.blob();await dl.save({filename:fname(p),data:b})}catch(err){const c=err&&err.code;if(c!=='declined')toast(c==='host_unavailable'?'لا يمكن حفظ الملفات في هذا التطبيق. افتح الصفحة في المتصفح.':'تعذّر التحميل. استعمل زر «فتح الملف».')}finally{t.disabled=false}})()}return}
+  if(t.hasAttribute('data-read')){const v=$('#pdfv');if(v)v.scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(t.hasAttribute('data-close')){closeAll();return}
+  switch(t.id){
+    case 'b-new':openEd();break;
+    case 'b-set':case 'b-set2':openSet();break;
+    case 'b-clear':confirmAsk('حذف المنشورات النموذجية؟','لن تتأثر المنشورات التي أضفتها.','حذف النماذج',()=>save({...state,posts:state.posts.filter(x=>!x.sample)},'#articles'));break;
+    case 'b-copy':try{navigator.clipboard.writeText(state.site.email).then(()=>toast('نُسخ البريد.'),()=>toast('تعذّر النسخ، انسخه يدويًا.'))}catch(err){toast('تعذّر النسخ، انسخه يدويًا.')}break;
+    case 'f-prevb':{const pv=$('#f-prev'),ta=$('#f-body');if(pv.hidden){pv.innerHTML=md(ta.value)||'<p class="soft">لا يوجد نص بعد.</p>';pv.hidden=false;ta.hidden=true;t.textContent='العودة إلى التحرير'}else prevOff()}break;
+    case 'ask-ok':{const fn=ask;ask=null;if(fn)fn()}break;
+  }
+});
+document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s)closeAll()}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.querySelector('.sheet.open'))closeAll()});
+window.addEventListener('hashchange',route);
+
+render();route();
+
+(async()=>{
+  const C=window.claude;if(!C||typeof C.use!=='function')return;
+  try{
+    const [a,u,d,s]=await Promise.all([C.use('artifact'),C.use('user'),C.use('downloads'),C.use('assets')]);
+    art=a&&typeof a.publish==='function'?a:null;
+    dl=d&&typeof d.save==='function'?d:null;
+    assets=s&&typeof s.upload==='function'?s:null;
+    let ok=false;try{ok=!!(u&&await u.canEdit())}catch(err){}
+    owner=!!art&&ok;
+    if(owner){render();route()}
+    else if(dl){let hh='';try{hh=decodeURIComponent(location.hash.slice(1))}catch(e){}const rp=state.posts.find(x=>x.id===hh);if(rp)showReader(rp)}
+  }catch(err){}
+})();
+}
+</script>
+</body>
+</html>
